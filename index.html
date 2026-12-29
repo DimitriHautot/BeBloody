@@ -23,33 +23,26 @@
          src/lib/settings/storage.ts, and '#c0392b'/'#e2574a' are
          --color-primary/--color-primary-night from App.svelte — all kept
          in sync manually since this script runs before any app code. -->
-    <script>
-      (function () {
-        var LIGHT_THEME_COLOR = '#c0392b';
-        var DARK_THEME_COLOR = '#e2574a';
-        var override = null;
-        try {
-          var stored = JSON.parse(localStorage.getItem('donorSettings'));
-          if (stored && (stored.theme === 'light' || stored.theme === 'dark')) {
-            override = stored.theme;
-          }
-        } catch (e) {
-          // localStorage unavailable or the stored value isn't valid JSON —
-          // fall back to following the system preference, same as a donor
-          // who never set a theme.
-        }
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var resolved = override || (prefersDark ? 'dark' : 'light');
-        if (override) {
-          document.documentElement.setAttribute('data-theme', override);
-        }
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', resolved === 'dark' ? DARK_THEME_COLOR : LIGHT_THEME_COLOR);
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>BeBloody</title>
+    <title>BeBloody – Prochaine date de don de sang, plasma et plaquettes</title>
     <meta name="description" content="Suivi des dons de sang total, plasma et plaquettes, avec calcul de la prochaine date de don possible." />
+    <link rel="canonical" href="https://bebloody.hautot.be/" />
+
+    <!-- Link previews (WhatsApp, Messenger, Slack...). og:image must be an
+         absolute URL; reuses the 512px app icon, square, hence the
+         "summary" (not "summary_large_image") Twitter card. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BeBloody" />
+    <meta property="og:title" content="BeBloody – Prochaine date de don de sang, plasma et plaquettes" />
+    <meta property="og:description" content="Suivi des dons de sang total, plasma et plaquettes, avec calcul de la prochaine date de don possible." />
+    <meta property="og:url" content="https://bebloody.hautot.be/" />
+    <meta property="og:image" content="https://bebloody.hautot.be/icons/icon-512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Logo BeBloody" />
+    <meta property="og:locale" content="fr_BE" />
+    <meta name="twitter:card" content="summary" />
 
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/png" href="/favicon.png" sizes="192x192" />
@@ -117,6 +110,18 @@
   </head>
   <body>
     <div id="app"></div>
+    <!-- Static text for crawlers/visitors that don't run JavaScript: the
+         whole UI is rendered by Svelte inside #app. -->
+    <noscript>
+      <h1>BeBloody</h1>
+      <p>
+        BeBloody vous aide à suivre vos dons de sang total, de plasma et de
+        plaquettes, et calcule la prochaine date à laquelle vous pourrez
+        donner à nouveau, selon les règles de votre pays (Belgique, France).
+        Vos données restent dans votre navigateur, sans compte ni serveur.
+      </p>
+      <p>Activez JavaScript pour utiliser l'application.</p>
+    </noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
