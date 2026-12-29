@@ -7,6 +7,13 @@ jour de ce fichier.
 
 ## Non publié
 
+- Détection automatique d'une nouvelle version déployée pendant que l'app
+  est ouverte en PWA installée : un fichier `version.json` généré au build
+  est interrogé périodiquement et au retour au premier plan, et une
+  bannière propose un rechargement manuel si le build a changé — jusqu'ici
+  une PWA déjà installée pouvait rester bloquée sur une version en cache
+  sans que le donneur ne le sache, faute de bouton de rechargement visible
+  en mode standalone (`40259d0`)
 - Le texte du pied de page (version, build) est plus lisible : il n'est
   plus pâli par une opacité, et atteint désormais le contraste minimal
   recommandé (WCAG AA) en thème clair comme en sombre (`06c3a0d`)
