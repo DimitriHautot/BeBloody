@@ -14,7 +14,23 @@ jour de ce fichier.
   une PWA déjà installée pouvait rester bloquée sur une version en cache
   sans que le donneur ne le sache, faute de bouton de rechargement visible
   en mode standalone (`40259d0`)
-- Belgique : la saisie d'un don de sang total passé (historique, ou borne
+- Le texte du pied de page (version, build) est plus lisible : il n'est
+  plus pâli par une opacité, et atteint désormais le contraste minimal
+  recommandé (WCAG AA) en thème clair comme en sombre (`06c3a0d`)
+- Le script `theme-init.js` est de nouveau chargé : sa balise `<script>`
+  avait été cassée, si bien que le thème Clair/Sombre choisi dans les
+  Paramètres ne s'appliquait plus avant le premier affichage (`b1d92da`)
+- Référencement : titre de page plus descriptif, URL canonique, balises
+  Open Graph pour l'aperçu des liens partagés, texte `<noscript>`
+  décrivant l'app, et ajout de `robots.txt` et `sitemap.xml` (`4cc2412`)
+- Le lien vers le [code source](https://github.com/DimitriHautot/BeBloody)
+  a été adapté au nouveau nom du repository (`ae1a19c`)
+- Les feuilles Paramètres, Références et À propos reprennent le même
+  style que la vue principale (fond gris, contenu regroupé dans des
+  cartes blanches arrondies façon réglages iOS), au lieu de chacune avoir
+  son propre style de liste incohérent. Le style de carte groupée est
+  factorisé dans un seul fichier CSS partagé,
+  `src/lib/styles/groupedCard.css` (`20844a3`)- Belgique : la saisie d'un don de sang total passé (historique, ou borne
   minimale du sélecteur de date) n'exige plus que le minimum légal de 2
   mois (56 jours) entre deux dons, et non plus la recommandation stricte
   de 3 mois (84 jours) de la Croix-Rouge — un don réel légalement valide
