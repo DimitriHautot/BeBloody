@@ -30,7 +30,8 @@ jour de ce fichier.
   cartes blanches arrondies façon réglages iOS), au lieu de chacune avoir
   son propre style de liste incohérent. Le style de carte groupée est
   factorisé dans un seul fichier CSS partagé,
-  `src/lib/styles/groupedCard.css` (`20844a3`)- Belgique : la saisie d'un don de sang total passé (historique, ou borne
+  `src/lib/styles/groupedCard.css` (`20844a3`)
+- Belgique : la saisie d'un don de sang total passé (historique, ou borne
   minimale du sélecteur de date) n'exige plus que le minimum légal de 2
   mois (56 jours) entre deux dons, et non plus la recommandation stricte
   de 3 mois (84 jours) de la Croix-Rouge — un don réel légalement valide
